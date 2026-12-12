@@ -1,0 +1,12 @@
+.git/
+.claude-launcher/
+.env
+.env.*
+database/
+README.md
+*.log
+logs/
+tmp/
+temp/
+vendor/
+node_modules/

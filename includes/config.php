@@ -22,7 +22,7 @@ define('DB_HOST', getenv('DB_HOST') !== false ? (string) getenv('DB_HOST') : '12
 define('DB_PORT', getenv('DB_PORT') !== false ? (int) getenv('DB_PORT') : 3307);
 define('DB_NAME', getenv('DB_NAME') !== false ? (string) getenv('DB_NAME') : 'faq_chatbot');
 define('DB_USER', getenv('DB_USER') !== false ? (string) getenv('DB_USER') : 'faq_user');
-define('DB_PASS', getenv('DB_PASS') !== false ? (string) getenv('DB_PASS') : 'sambit123');
+define('DB_PASS', getenv('DB_PASS') !== false ? (string) getenv('DB_PASS') : '');
 
 // Gemini's OpenAI-compatible API endpoint; never expose the key to the client.
 define('LLM_API_URL', getenv('LLM_API_URL') !== false ? (string) getenv('LLM_API_URL') : 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions');

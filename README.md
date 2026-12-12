@@ -241,6 +241,26 @@ Add one line to any page:
 <script src="http://localhost/smart-faq-chatbot/widget/chatbot.js" data-api="http://localhost/smart-faq-chatbot/api"></script>
 ```
 
+## Deploying the full application to Railway
+
+The repository includes a root `Dockerfile` for a PHP 8.3 Apache service. It serves the demo at `/` and keeps the admin panel and API on the same host.
+
+1. In Railway, create a project, add a **MySQL** service, then add a PHP service from this repository. Railway detects the root `Dockerfile`.
+2. Import `database/schema.sql` into the Railway MySQL service before using the app. Do not copy the local database password into Railway.
+3. In the PHP service's Variables, reference the MySQL service variables (replace `MySQL` with the exact service name if you named it differently):
+   - `DB_HOST=${{MySQL.MYSQLHOST}}`
+   - `DB_PORT=${{MySQL.MYSQLPORT}}`
+   - `DB_NAME=${{MySQL.MYSQLDATABASE}}`
+   - `DB_USER=${{MySQL.MYSQLUSER}}`
+   - `DB_PASS=${{MySQL.MYSQLPASSWORD}}`
+   - `APP_ENV=prod`
+   - `LLM_API_KEY` = a newly rotated provider key entered directly in Railway
+   - `ALLOWED_ORIGINS` = the Railway domain if you embed the widget on a different origin
+4. Generate a public domain in the PHP service's **Settings → Networking**. The demo is at `/` (or `/demo/index.html`), and the admin login is at `/admin/login.php`.
+5. Change the seeded admin password before sharing the admin URL. Do not import placeholder values from `.env.example`; it is a template and is not loaded by PHP.
+
+Railway's MySQL service provides private connection variables and is not publicly exposed by default. Import the schema through a secure database connection. The container copies only the runtime directories; local environment files, the SQL directory, launcher state, and README are excluded.
+
 ## Deploying the demo to Vercel
 
 The application backend requires PHP and MariaDB/MySQL, so deploy the PHP project to a PHP-compatible host and deploy only the demo assets to Vercel. Do not publish the PHP source tree as static files.
