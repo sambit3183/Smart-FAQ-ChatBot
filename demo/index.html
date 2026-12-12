@@ -87,6 +87,42 @@
       color: var(--ink);
     }
 
+    .demo-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .demo-admin-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid color-mix(in srgb, var(--sky) 85%, var(--ink));
+      border-radius: 9999px;
+      background-color: var(--sky);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition:
+        transform var(--fast) var(--ease),
+        background-color var(--fast) var(--ease),
+        box-shadow var(--fast) var(--ease);
+    }
+
+    .demo-admin-link:hover {
+      transform: translateY(-1px);
+      background-color: color-mix(in srgb, var(--sky) 86%, var(--white));
+      box-shadow: 0 8px 24px rgba(31, 51, 71, 0.1);
+    }
+
+    .demo-admin-link:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--sky) 35%, transparent);
+    }
+
     .demo-hero {
       background-color: var(--white);
       border: 1px solid var(--sand);
@@ -202,6 +238,14 @@
         padding: 24px 16px 88px;
       }
 
+      .demo-topbar {
+        flex-wrap: wrap;
+      }
+
+      .demo-topbar-actions {
+        margin-left: auto;
+      }
+
       .demo-hero {
         padding: 24px;
       }
@@ -228,7 +272,10 @@
         </span>
         <span>SmartFAQ</span>
       </a>
-      <span class="demo-badge">Widget Preview</span>
+      <div class="demo-topbar-actions">
+        <span class="demo-badge">Widget Preview</span>
+        <a class="demo-admin-link" href="../admin/login.php">Admin Login</a>
+      </div>
     </header>
 
     <section class="demo-hero" aria-labelledby="demo-heading">

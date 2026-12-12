@@ -187,6 +187,24 @@ if (($_GET['format'] ?? '') === 'json') {
       text-decoration: underline;
     }
 
+    .back-home-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 8px 14px;
+      border: 1px solid #4898DF;
+      border-radius: 9px;
+      background: #5BAFF9;
+      color: #1F3347;
+      text-decoration: none;
+    }
+
+    .back-home-link:hover {
+      background: #78BEFA;
+      color: #1F3347;
+      text-decoration: none;
+    }
+
     main {
       width: min(1200px, calc(100% - 40px));
       margin: 40px auto;
@@ -367,6 +385,7 @@ if (($_GET['format'] ?? '') === 'json') {
       <span>Signed in as <?= e($agent['name']) ?></span>
       <a href="tickets.php" aria-current="page">Tickets</a>
       <a href="kb_manage.php">Knowledge Base</a>
+      <a class="back-home-link" href="../demo/index.html">Back to Home</a>
       <a href="login.php?logout=1">Logout</a>
     </nav>
   </header>
