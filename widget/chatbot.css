@@ -1,0 +1,1002 @@
+/* SmartFAQ Chatbot Widget — Isolated Styles (.sfc-*) */
+
+:root {
+  --blush: #FFE7EA;
+  --sky: #5BAFF9;
+  --sand: #F4D9B6;
+  --peach: #FFD6C2;
+  --ink: #1F3347;
+  --white: #FFFFFF;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 160ms;
+  --base: 280ms;
+  --slow: 480ms;
+}
+
+.sfc-root,
+.sfc-root *,
+.sfc-root *::before,
+.sfc-root *::after {
+  box-sizing: border-box;
+}
+
+.sfc-root {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.sfc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Launcher Button
+   -------------------------------------------------------------------------- */
+.sfc-launcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 0 16px;
+  border: 1px solid var(--sand);
+  border-radius: 9999px;
+  background-color: var(--sky);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(31, 51, 71, 0.12);
+  animation: sfcLauncherIn var(--base) var(--ease) both;
+  transition:
+    transform var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease),
+    background-color var(--fast) var(--ease),
+    opacity var(--fast) var(--ease);
+}
+
+.sfc-launcher:hover {
+  transform: translateY(-1px);
+  background-color: color-mix(in srgb, var(--sky) 88%, var(--white));
+  box-shadow: 0 12px 28px rgba(31, 51, 71, 0.14);
+}
+
+.sfc-launcher:active {
+  transform: scale(0.98);
+}
+
+.sfc-launcher:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--sky) 35%, transparent),
+    0 8px 24px rgba(31, 51, 71, 0.12);
+}
+
+.sfc-launcher--hidden {
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+}
+
+.sfc-launcher-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: var(--peach);
+  border: 2px solid var(--white);
+}
+
+.sfc-launcher-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Chat Window
+   -------------------------------------------------------------------------- */
+.sfc-window {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 392px;
+  max-width: calc(100vw - 32px);
+  height: 600px;
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--blush);
+  border: 1px solid var(--sand);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(31, 51, 71, 0.08);
+  overflow: hidden;
+  transform-origin: bottom right;
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--base) var(--ease),
+    transform var(--base) var(--ease),
+    visibility 0s linear var(--base);
+}
+
+.sfc-window--open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity var(--base) var(--ease),
+    transform var(--base) var(--ease),
+    visibility 0s linear 0s;
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+.sfc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 16px 16px 24px;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--sand);
+  flex-shrink: 0;
+}
+
+.sfc-header-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sfc-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: var(--peach);
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.sfc-title-group {
+  min-width: 0;
+}
+
+.sfc-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.sfc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+}
+
+.sfc-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--sky);
+  animation: sfcPulseDot var(--slow) var(--ease) infinite alternate;
+}
+
+.sfc-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background-color: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color var(--fast) var(--ease),
+    transform var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease);
+}
+
+.sfc-close-btn:hover {
+  background-color: color-mix(in srgb, var(--sand) 40%, var(--white));
+  transform: translateY(-1px);
+}
+
+.sfc-close-btn:active {
+  transform: scale(0.98);
+}
+
+.sfc-close-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sky) 35%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   Body Wrapper (holds messages + smooth escalation sheet)
+   -------------------------------------------------------------------------- */
+.sfc-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Messages Area
+   -------------------------------------------------------------------------- */
+.sfc-messages {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-behavior: smooth;
+}
+
+.sfc-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sfc-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sfc-messages::-webkit-scrollbar-thumb {
+  background-color: var(--sand);
+  border-radius: 9999px;
+}
+
+.sfc-msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 84%;
+  animation: sfcMsgIn var(--base) var(--ease) both;
+}
+
+.sfc-msg--user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.sfc-msg--bot,
+.sfc-msg--agent {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.sfc-msg--system {
+  align-self: center;
+  align-items: center;
+  max-width: 92%;
+}
+
+.sfc-msg-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+
+.sfc-agent-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background-color: var(--peach);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sfc-bubble {
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.sfc-msg--bot .sfc-bubble {
+  background-color: var(--white);
+  border: 1px solid var(--sand);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(31, 51, 71, 0.04);
+}
+
+.sfc-msg--user .sfc-bubble {
+  background-color: var(--sky);
+  border: 1px solid color-mix(in srgb, var(--sky) 85%, var(--ink));
+  color: var(--ink);
+}
+
+.sfc-msg--agent .sfc-bubble {
+  background-color: var(--sand);
+  border: 1px solid color-mix(in srgb, var(--sand) 82%, var(--ink));
+  color: var(--ink);
+}
+
+.sfc-msg--system .sfc-bubble {
+  background-color: color-mix(in srgb, var(--white) 72%, var(--blush));
+  border: 1px solid var(--sand);
+  color: var(--ink);
+  font-size: 12px;
+  padding: 8px 12px;
+}
+
+.sfc-msg-time {
+  margin-top: 4px;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--ink) 62%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   Typing Indicator & Skeleton Loaders
+   -------------------------------------------------------------------------- */
+.sfc-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  background-color: var(--white);
+  border: 1px solid var(--sand);
+  border-radius: 12px;
+  align-self: flex-start;
+  animation: sfcMsgIn var(--fast) var(--ease) both;
+}
+
+.sfc-typing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--ink);
+  opacity: 0.45;
+  animation: sfcTypingDot 1s var(--ease) infinite;
+}
+
+.sfc-typing-dot:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.sfc-typing-dot:nth-child(3) {
+  animation-delay: 280ms;
+}
+
+.sfc-skeleton-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sfc-skeleton {
+  height: 44px;
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--sand) 45%, var(--white));
+  animation: sfcShimmer 1.4s var(--ease) infinite alternate;
+}
+
+.sfc-skeleton--short {
+  width: 68%;
+}
+
+/* --------------------------------------------------------------------------
+   Quick-Reply Chips & Quiet Human Handoff Link
+   -------------------------------------------------------------------------- */
+.sfc-quick-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 16px;
+  background-color: color-mix(in srgb, var(--white) 65%, var(--blush));
+  border-top: 1px solid var(--sand);
+  flex-shrink: 0;
+}
+
+.sfc-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.sfc-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.sfc-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--sand);
+  border-radius: 9999px;
+  background-color: var(--white);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--fast) var(--ease),
+    transform var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease);
+}
+
+.sfc-chip:hover {
+  background-color: var(--peach);
+  transform: translateY(-1px);
+}
+
+.sfc-chip:active {
+  transform: scale(0.98);
+}
+
+.sfc-chip:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sky) 35%, transparent);
+}
+
+.sfc-handoff-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sfc-escalate-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  margin-left: -8px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition:
+    color var(--fast) var(--ease),
+    background-color var(--fast) var(--ease),
+    transform var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease);
+}
+
+.sfc-escalate-link:hover {
+  color: var(--ink);
+  background-color: color-mix(in srgb, var(--sand) 35%, transparent);
+  transform: translateY(-1px);
+}
+
+.sfc-escalate-link:active {
+  transform: scale(0.98);
+}
+
+.sfc-escalate-link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sky) 35%, transparent);
+}
+
+.sfc-new-chat-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--sky);
+  border-radius: 9999px;
+  background-color: var(--white);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sfc-new-chat-btn:hover {
+  background-color: color-mix(in srgb, var(--sky) 20%, var(--white));
+}
+
+.sfc-new-chat-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sky) 35%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   Composer
+   -------------------------------------------------------------------------- */
+.sfc-composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background-color: var(--white);
+  border-top: 1px solid var(--sand);
+  flex-shrink: 0;
+}
+
+.sfc-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--sand);
+  border-radius: 12px;
+  background-color: var(--white);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  transition:
+    border-color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+
+.sfc-input::placeholder {
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+.sfc-input:focus {
+  outline: none;
+  border-color: var(--sky);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sky) 30%, transparent);
+}
+
+.sfc-send-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid color-mix(in srgb, var(--sky) 85%, var(--ink));
+  border-radius: 12px;
+  background-color: var(--sky);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    transform var(--fast) var(--ease),
+    background-color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease),
+    opacity var(--fast) var(--ease);
+}
+
+.sfc-send-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background-color: color-mix(in srgb, var(--sky) 86%, var(--white));
+  box-shadow: 0 4px 12px rgba(31, 51, 71, 0.1);
+}
+
+.sfc-send-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.sfc-send-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sky) 35%, transparent);
+}
+
+.sfc-send-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   Escalation Ticket Sheet (smooth in-chat expansion without layout jump)
+   -------------------------------------------------------------------------- */
+.sfc-sheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background-color: var(--white);
+  overflow-y: auto;
+  opacity: 0;
+  transform: translateY(16px);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--base) var(--ease),
+    transform var(--base) var(--ease),
+    visibility 0s linear var(--base);
+}
+
+.sfc-sheet--open {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity var(--base) var(--ease),
+    transform var(--base) var(--ease),
+    visibility 0s linear 0s;
+}
+
+.sfc-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.sfc-sheet-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sfc-sheet-subtitle {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+}
+
+.sfc-back-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--sand);
+  border-radius: 12px;
+  background-color: var(--blush);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--fast) var(--ease),
+    transform var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease);
+}
+
+.sfc-back-btn:hover {
+  background-color: var(--sand);
+  transform: translateY(-1px);
+}
+
+.sfc-back-btn:active {
+  transform: scale(0.98);
+}
+
+.sfc-back-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sky) 35%, transparent);
+}
+
+.sfc-ticket-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sfc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.sfc-sheet--open .sfc-field {
+  animation: sfcMsgIn var(--base) var(--ease) both;
+}
+
+.sfc-sheet--open .sfc-field:nth-child(1) { animation-delay: 40ms; }
+.sfc-sheet--open .sfc-field:nth-child(2) { animation-delay: 80ms; }
+.sfc-sheet--open .sfc-field:nth-child(3) { animation-delay: 120ms; }
+.sfc-sheet--open .sfc-field:nth-child(4) { animation-delay: 160ms; }
+.sfc-sheet--open .sfc-field:nth-child(5) { animation-delay: 200ms; }
+
+.sfc-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sfc-textarea {
+  min-height: 88px;
+  padding: 10px 14px;
+  border: 1px solid var(--sand);
+  border-radius: 12px;
+  background-color: var(--white);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+  transition:
+    border-color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease);
+}
+
+.sfc-textarea:focus {
+  outline: none;
+  border-color: var(--sky);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sky) 30%, transparent);
+}
+
+.sfc-form-error {
+  padding: 10px 12px;
+  border: 1px solid var(--sand);
+  border-radius: 12px;
+  background-color: var(--peach);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sfc-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid color-mix(in srgb, var(--sky) 85%, var(--ink));
+  border-radius: 12px;
+  background-color: var(--sky);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform var(--fast) var(--ease),
+    background-color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease),
+    opacity var(--fast) var(--ease);
+}
+
+.sfc-submit-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background-color: color-mix(in srgb, var(--sky) 86%, var(--white));
+  box-shadow: 0 6px 16px rgba(31, 51, 71, 0.1);
+}
+
+.sfc-submit-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.sfc-submit-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sky) 35%, transparent);
+}
+
+.sfc-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   Success State Checkmark
+   -------------------------------------------------------------------------- */
+.sfc-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  padding: 32px 16px;
+  margin: auto 0;
+  animation: sfcMsgIn var(--base) var(--ease) both;
+}
+
+.sfc-check-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  background-color: var(--peach);
+  border: 1px solid var(--sand);
+  color: var(--ink);
+  animation: sfcCheckPop var(--slow) var(--ease) both;
+}
+
+.sfc-success-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sfc-success-copy {
+  margin: 0;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
+}
+
+.sfc-ticket-pill {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background-color: var(--blush);
+  border: 1px solid var(--sand);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   Keyframes (transform & opacity only)
+   -------------------------------------------------------------------------- */
+@keyframes sfcLauncherIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sfcMsgIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sfcTypingDot {
+  0%, 80%, 100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes sfcShimmer {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 0.9;
+  }
+}
+
+@keyframes sfcPulseDot {
+  from {
+    opacity: 0.65;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes sfcCheckPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive (< 480px full-screen sheet)
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .sfc-root {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .sfc-window {
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced Motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .sfc-launcher,
+  .sfc-window,
+  .sfc-msg,
+  .sfc-typing,
+  .sfc-typing-dot,
+  .sfc-skeleton,
+  .sfc-status-dot,
+  .sfc-sheet,
+  .sfc-sheet--open .sfc-field,
+  .sfc-success,
+  .sfc-check-circle,
+  .sfc-close-btn,
+  .sfc-chip,
+  .sfc-escalate-link,
+  .sfc-input,
+  .sfc-send-btn,
+  .sfc-back-btn,
+  .sfc-submit-btn {
+    animation: none !important;
+    transform: none !important;
+    transition-property: opacity, background-color, box-shadow !important;
+  }
+
+  .sfc-messages {
+    scroll-behavior: auto;
+  }
+}

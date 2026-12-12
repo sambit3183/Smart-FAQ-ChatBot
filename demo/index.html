@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartFAQ — Support Widget Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blush: #FFE7EA;
+      --sky: #5BAFF9;
+      --sand: #F4D9B6;
+      --peach: #FFD6C2;
+      --ink: #1F3347;
+      --white: #FFFFFF;
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --fast: 160ms;
+      --base: 280ms;
+      --slow: 480ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--ink);
+      background-color: var(--blush);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .demo-shell {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+      animation: demoFadeIn var(--base) var(--ease) both;
+    }
+
+    .demo-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .demo-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .demo-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--white);
+      border: 1px solid var(--sand);
+      box-shadow: 0 8px 24px rgba(31, 51, 71, 0.08);
+    }
+
+    .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background-color: var(--peach);
+      border: 1px solid var(--sand);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .demo-hero {
+      background-color: var(--white);
+      border: 1px solid var(--sand);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 8px 24px rgba(31, 51, 71, 0.08);
+      margin-bottom: 24px;
+    }
+
+    .demo-eyebrow {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background-color: var(--blush);
+      border: 1px solid var(--sand);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .demo-title {
+      margin: 0 0 16px;
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .demo-lead {
+      margin: 0 0 24px;
+      max-width: 560px;
+      font-size: 16px;
+      color: color-mix(in srgb, var(--ink) 80%, transparent);
+    }
+
+    .demo-primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 12px 24px;
+      border: 1px solid color-mix(in srgb, var(--sky) 85%, var(--ink));
+      border-radius: 12px;
+      background-color: var(--sky);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        transform var(--fast) var(--ease),
+        background-color var(--fast) var(--ease),
+        box-shadow var(--fast) var(--ease);
+    }
+
+    .demo-primary-btn:hover {
+      transform: translateY(-1px);
+      background-color: color-mix(in srgb, var(--sky) 86%, var(--white));
+      box-shadow: 0 8px 24px rgba(31, 51, 71, 0.1);
+    }
+
+    .demo-primary-btn:active {
+      transform: scale(0.98);
+    }
+
+    .demo-primary-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--sky) 35%, transparent);
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .demo-card {
+      background-color: var(--white);
+      border: 1px solid var(--sand);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(31, 51, 71, 0.08);
+    }
+
+    .demo-card-title {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .demo-card-text {
+      margin: 0;
+      font-size: 14px;
+      color: color-mix(in srgb, var(--ink) 78%, transparent);
+    }
+
+    @keyframes demoFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .demo-shell {
+        padding: 24px 16px 88px;
+      }
+
+      .demo-hero {
+        padding: 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .demo-shell,
+      .demo-primary-btn {
+        animation: none !important;
+        transform: none !important;
+        transition-property: opacity, background-color, box-shadow !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="demo-shell">
+    <header class="demo-topbar">
+      <a class="demo-brand" href="#">
+        <span class="demo-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </span>
+        <span>SmartFAQ</span>
+      </a>
+      <span class="demo-badge">Widget Preview</span>
+    </header>
+
+    <section class="demo-hero" aria-labelledby="demo-heading">
+      <span class="demo-eyebrow">Live Help Center</span>
+      <h1 id="demo-heading" class="demo-title">Calm, instant answers with seamless human handoff.</h1>
+      <p class="demo-lead">
+        Explore the embedded FAQ assistant in the bottom-right corner. Try quick-reply topics,
+        ask a question, or open the in-chat support ticket flow.
+      </p>
+      <button type="button" class="demo-primary-btn" id="open-widget-btn">
+        Open support chat
+      </button>
+    </section>
+
+    <section class="demo-grid" aria-label="Sample topics">
+      <article class="demo-card">
+        <h2 class="demo-card-title">Instant FAQ Matching</h2>
+        <p class="demo-card-text">
+          Searches your MySQL knowledge base and falls back gracefully when questions need extra context.
+        </p>
+      </article>
+      <article class="demo-card">
+        <h2 class="demo-card-title">Human Escalation</h2>
+        <p class="demo-card-text">
+          Visitors can switch to the "Talk to a human" sheet inside the chat without losing conversation history.
+        </p>
+      </article>
+      <article class="demo-card">
+        <h2 class="demo-card-title">Isolated Styling</h2>
+        <p class="demo-card-text">
+          Every widget rule uses the <code>.sfc-</code> prefix so host website styles stay untouched.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <script src="../widget/chatbot.js" data-api="http://localhost/smart-faq-chatbot/api"></script>
+  <script>
+    document.getElementById('open-widget-btn')?.addEventListener('click', () => {
+      document.querySelector('.sfc-launcher')?.click();
+    });
+  </script>
+</body>
+</html>

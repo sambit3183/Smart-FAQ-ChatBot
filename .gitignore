@@ -1,0 +1,20 @@
+.env
+.env.*
+!.env.example
+
+# Local credentials and configuration
+*credentials*.json
+*service-account*.json
+includes/config.local.php
+config.local.php
+*.pem
+*.key
+
+# Local state, logs, temporary files, and installed dependencies
+.claude-launcher/
+logs/
+*.log
+tmp/
+temp/
+vendor/
+node_modules/
